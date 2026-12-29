@@ -1,0 +1,11 @@
+// the cli runs on node, so it gets node's types and none of the worker's
+// .ts import extensions, because node's type stripping resolves files as written
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["cli", "test/cli"],
+  "exclude": []
+}

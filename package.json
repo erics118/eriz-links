@@ -1,0 +1,48 @@
+{
+  "name": "eriz-links",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "bin": {
+    "eriz": "./cli/eriz.ts"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "check": "npm run verify:vendor && npm run typecheck && npm run lint && npm run format:check && npm run test",
+    "verify:vendor": "node scripts/verify-vendor.mjs",
+    "types": "wrangler types --strict-vars=false",
+    "typecheck": "wrangler types --check --strict-vars=false && tsc --noEmit && tsc --noEmit -p tsconfig.admin.json && tsc --noEmit -p tsconfig.cli.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "dev:auth": "node scripts/dev-auth.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.4.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.13.0",
+    "jiti": "^2.7.0",
+    "jsdom": "^30.1.2",
+    "prettier": "^3.9.9",
+    "typescript": "^6",
+    "typescript-eslint": "^8.71.1",
+    "vitest": "^5.0.3",
+    "wrangler": "^4.149.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261006.1": true,
+    "fsevents@2.3.3": true,
+    "esbuild@0.28.2": true
+  },
+  "dependencies": {
+    "hono": "^4.13.28",
+    "marked": "^18.1.0"
+  }
+}

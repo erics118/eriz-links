@@ -1,0 +1,313 @@
+:root {
+  --bg: #fff;
+  --fg: #16181d;
+  --muted: #6b7280;
+  --line: #e3e5ea;
+  --accent: #2563eb;
+  --danger: #b42318;
+  --ok: #067647;
+  --field: #fff;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a;
+    --fg: #e6e8ec;
+    --muted: #9aa1ad;
+    --line: #2a2e36;
+    --accent: #7aa2f7;
+    --danger: #f87171;
+    --ok: #4ade80;
+    --field: #1b1e24;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  max-width: 54rem;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    15px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+h1 {
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem;
+}
+.who {
+  display: flex;
+  gap: 0.75rem;
+  color: var(--muted);
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+}
+.who a {
+  color: inherit;
+}
+.who a:hover {
+  color: var(--accent);
+}
+form {
+  display: flex;
+  flex-wrap: wrap;
+  /* centred: a native file input does not stretch its own browse button, which
+     would sit above the checkbox and the submit button in a stretched box */
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+}
+input[type="text"],
+input[type="url"] {
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: 0.45rem 0.55rem;
+  background: var(--field);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+select {
+  padding: 0.45rem 0.55rem;
+  background: var(--field);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+/* sized to its content: it has no border, so a box grown into the free space
+   reads as a gap between the file name and the controls after it */
+input[type="file"] {
+  flex: 0 1 auto;
+  min-width: 0;
+  font: inherit;
+  color: var(--muted);
+}
+input[type="file"] + .opt {
+  margin-left: auto;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+/* the pseudo-element is the native Browse button: it sits in the input's shadow
+   tree, so the bare `button` selector never reaches it */
+button,
+input[type="file"]::file-selector-button {
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+button:hover,
+input[type="file"]::file-selector-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+input[type="file"]::file-selector-button {
+  /* not inherit: the input is muted for the file name, buttons are not */
+  color: var(--fg);
+  margin-right: 0.5rem;
+}
+button.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+/* the dialog is driven by enter and esc, so focus has to be visible */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+li:last-child,
+li.empty {
+  border-bottom: 0;
+}
+/* shrinkable and clipped: a long slug or file name must not push the buttons
+   off the row, which is what happens with a fixed basis on a narrow screen */
+li .name {
+  flex: 0 1 auto;
+  min-width: 8ch;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+li button {
+  flex: 0 0 auto;
+}
+li .target {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+li .meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+li .created {
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+@media (max-width: 34rem) {
+  li {
+    flex-wrap: wrap;
+  }
+  li .meta {
+    flex: 1 0 100%;
+  }
+}
+a {
+  color: var(--accent);
+}
+.empty {
+  color: var(--muted);
+}
+/* a toast, so every action reports in the same place */
+.status {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  /* above the modal, so an error raised while it is open is not dimmed behind it */
+  z-index: 20;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  max-width: min(22rem, calc(100vw - 2rem));
+  border: 1px solid var(--ok);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--muted);
+}
+/* the live region stays in the tree between messages; empty, it drops its chrome
+   rather than toggling display, which would race the announcement */
+.status:empty {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+.status.error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 45%);
+}
+/* must be explicit: .modal's display would otherwise win over [hidden] */
+.modal[hidden] {
+  display: none;
+}
+.modal-box {
+  width: min(32rem, 100%);
+  padding: 1.25rem;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.modal-box h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+}
+/* block, not a flex column: the global input rule sets flex: 1 1 12rem, and in
+   a column that basis becomes the height. outside a flex container it is inert. */
+.modal-box .field {
+  display: block;
+  margin: 0 0 0.75rem;
+}
+.modal-box .field span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.modal-box .field input,
+.modal-box .field textarea {
+  width: 100%;
+}
+.modal-box .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+button.primary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pills {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+}
+/* the pills inherit the global button styling, so the selected one only has to
+   change colour, exactly as button.primary does */
+.pill[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+/* how many records sit behind each pill, since only one list shows at a time.
+   empty until the first load, so it reserves no space before then. */
+.pill .count {
+  margin-left: 0.35rem;
+  color: var(--muted);
+}
+.pill[aria-pressed="true"] .count {
+  color: inherit;
+}
+/* must be explicit, for the same reason .modal[hidden] is: the global form rule
+   sets display: flex, which would otherwise win over [hidden] */
+form[hidden] {
+  display: none;
+}
+textarea {
+  flex: 1 1 100%;
+  min-height: 7rem;
+  padding: 0.45rem 0.55rem;
+  background: var(--field);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  resize: vertical;
+}

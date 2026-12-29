@@ -1,0 +1,13 @@
+node_modules
+package-lock.json
+.remember
+dist
+.direnv
+.wrangler
+.claude
+.eric
+worker-configuration.d.ts
+wrangler.jsonc
+# vendored highlight.js, kept byte-identical to upstream
+# scripts/verify-vendor.mjs enforces the recorded checksums
+src/host/viewer/*.min.js

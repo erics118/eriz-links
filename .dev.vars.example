@@ -1,0 +1,15 @@
+# copy to .dev.vars (gitignored) to preview /admin and /api locally.
+# these override the vars in wrangler.jsonc for `wrangler dev` only, so the
+# deployed worker keeps pointing at the real cloudflare access app.
+#
+# run `npm run dev:auth` in another terminal for the matching jwks and token.
+
+ACCESS_JWKS_URL=http://localhost:9999/cdn-cgi/access/certs
+ACCESS_ISSUER=http://localhost:9999
+ACCESS_AUD=dev-audience
+
+# NOT http://localhost:8787, even though that is the url you open. wrangler dev
+# rewrites the request to look like it arrived at the route in wrangler.jsonc,
+# so the worker sees Origin: http://eriz.cc (http, not https). setting the
+# localhost value here makes every write 403 on the csrf check.
+ALLOWED_ORIGIN=http://eriz.cc

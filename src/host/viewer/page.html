@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>__TITLE__</title>
+    <style nonce="__NONCE__">
+      /* __STYLE__ */
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>__TITLE__</h1>
+      <nav>
+        <button type="button" id="copy">copy</button>
+        <a href="?raw" rel="noreferrer noopener">raw</a>
+        <a href="?download" rel="noreferrer noopener">download</a>
+      </nav>
+      <p id="status" class="sr" role="status" aria-live="polite"></p>
+    </header>
+    <main>
+      <pre class="gutter" aria-hidden="true">__GUTTER__</pre>
+      <!-- the parser drops one newline right after <pre>, so this one goes
+           instead of a newline the body starts with -->
+      <!-- prettier-ignore -->
+      <pre class="code" id="code" data-language="__LANGUAGE__">
+__BODY__</pre>
+    </main>
+    <script nonce="__NONCE__">
+      /* __SCRIPT__ */
+    </script>
+  </body>
+</html>

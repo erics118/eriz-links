@@ -1,0 +1,13 @@
+// the admin page and the text viewer run in a browser, so their tests need
+// the dom lib. kept out of tsconfig.json deliberately: if dom types were global,
+// worker code could use document and still typecheck.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["esnext", "dom"],
+    "types": []
+  },
+  // overrides the base include and clears its exclude, which lists these very dirs
+  "include": ["test/admin", "test/viewer"],
+  "exclude": []
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>eriz.cc admin</title>
+    <style nonce="__NONCE__">
+      /* __STYLE__ */
+    </style>
+  </head>
+  <body>
+    <h1>eriz.cc</h1>
+    <p class="who">
+      <span id="who"></span>
+      <!-- access serves this path itself and ends the session for every app -->
+      <a href="/cdn-cgi/access/logout" id="sign-out">sign out</a>
+    </p>
+
+    <div class="pills" id="pills">
+      <button type="button" class="pill" data-kind="link" aria-pressed="true">
+        link <span class="count"></span>
+      </button>
+      <button type="button" class="pill" data-kind="file" aria-pressed="false">
+        file <span class="count"></span>
+      </button>
+    </div>
+
+    <form id="link-form">
+      <input
+        type="url"
+        id="link-url"
+        placeholder="https://example.com/"
+        required
+      />
+      <input type="text" id="link-slug" placeholder="slug (optional)" />
+      <!-- app.js fills every select.expire with the same choices -->
+      <select id="link-expire" class="expire" aria-label="expires"></select>
+      <button type="submit">add</button>
+    </form>
+
+    <form id="file-form" hidden>
+      <input type="file" id="file-input" required />
+      <label class="opt">
+        <input type="checkbox" id="file-exact" />no slug
+      </label>
+      <select id="file-expire" class="expire" aria-label="expires"></select>
+      <button type="submit">upload</button>
+    </form>
+
+    <form id="paste-form" hidden>
+      <textarea id="paste-body" placeholder="paste text" required></textarea>
+      <input
+        type="text"
+        id="paste-name"
+        placeholder="name (default paste.txt)"
+      />
+      <label class="opt">
+        <input type="checkbox" id="paste-exact" />no slug
+      </label>
+      <select id="paste-expire" class="expire" aria-label="expires"></select>
+      <button type="submit">add</button>
+    </form>
+
+    <section class="records" data-kind="link">
+      <ul id="links"></ul>
+    </section>
+
+    <section class="records" data-kind="file" hidden>
+      <ul id="files"></ul>
+    </section>
+
+    <p class="status" id="status" role="status"></p>
+
+    <script nonce="__NONCE__">
+      /* __SCRIPT__ */
+    </script>
+  </body>
+</html>

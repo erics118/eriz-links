@@ -1,0 +1,63 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eriz-links",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-28",
+  "account_id": "969a08818917e9b4889d063905f0f28b",
+  // must stay false: workers.dev is not behind cloudflare access, so leaving it
+  // on exposes the write api unauthenticated at eriz-links.eirk.workers.dev
+  "workers_dev": false,
+  // same reason: a preview url is another hostname access does not cover
+  // workers builds uploads a version for every non-production branch
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // the admin page and the viewer are authored as real html/css/js
+  // under src/admin/ and src/host/viewer/
+  // these rules inline those files into the bundle as strings
+  "rules": [
+    {
+      "type": "Text",
+      // wrangler's build matches the import as written and vitest the resolved path,
+      // so admin.ts's same-folder imports need both forms. brace globs do not match here
+      // an unmatched glob silently bundles the file as code
+      "globs": [
+        "./page.html",
+        "./style.css",
+        "./app.js",
+        "**/admin/*.html",
+        "**/admin/*.css",
+        "**/admin/*.js",
+        "**/viewer/*.html",
+        "**/viewer/*.css",
+        "**/viewer/*.js",
+      ],
+      // admin/* and viewer/* are the only text imports, so shadowing the
+      // default Text rule for **/*.txt and friends is deliberate, not accidental
+      "fallthrough": false,
+    },
+  ],
+  "vars": {
+    "ACCESS_JWKS_URL": "https://erics118.cloudflareaccess.com/cdn-cgi/access/certs",
+    "ACCESS_ISSUER": "https://erics118.cloudflareaccess.com",
+    "ACCESS_AUD": "5b899f617099c0e11118b5ffe8829aa758fc45a5b0651f83ac3e46c1a43a5306",
+    // csrf: a cross-site POST/DELETE to /api/ rides the CF_Authorization cookie
+    // unless the Origin is rejected here
+    "ALLOWED_ORIGIN": "https://eriz.cc",
+  },
+  "kv_namespaces": [
+    { "binding": "LINKS", "id": "d162d196128049c994dd8a958b526291" },
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "files" }],
+  // the deployed version keys the rendered markdown etag, so a deploy that
+  // changes the renderer is never answered with a stale 304
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  // hourly: deletes files past their expires stamp
+  "triggers": { "crons": ["0 * * * *"] },
+  "routes": [
+    { "pattern": "eriz.cc/*", "zone_name": "eriz.cc" },
+    { "pattern": "www.eriz.cc/*", "zone_name": "eriz.cc" },
+    // isolated origin for uploaded files
+    // custom_domain makes the deploy create its dns record and cert
+    { "pattern": "f.eriz.cc", "custom_domain": true },
+  ],
+}
