@@ -191,23 +191,12 @@ describe("discarded bodies", () => {
 });
 
 describe("the apex no longer serves files or snippets", () => {
-  // old links to eriz.cc/f/<name> keep working
-  it("301s /f/<name> to the file host, path and query as sent", async () => {
-    const cases: [string, string][] = [
-      ["/f/x.txt", "https://f.eriz.cc/x.txt"],
-      ["/f/my%20file.txt?download", "https://f.eriz.cc/my%20file.txt?download"],
-    ];
-    for (const [path, location] of cases) {
+  it("treats /f/ and /p/ paths as unknown links", async () => {
+    for (const path of ["/f/x.txt", "/p/abc123"]) {
       const response = await get(`https://eriz.cc${path}`);
-      expect(response.status).toBe(301);
-      expect(response.headers.get("location")).toBe(location);
+      expect(response.status).toBe(302);
+      expect(response.headers.get("location")).toBe("https://ericzshen.com/");
     }
-  });
-
-  it("treats /p/ paths as unknown links", async () => {
-    const response = await get("https://eriz.cc/p/abc123");
-    expect(response.status).toBe(302);
-    expect(response.headers.get("location")).toBe("https://ericzshen.com/");
   });
 });
 

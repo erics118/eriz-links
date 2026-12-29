@@ -1,13 +1,7 @@
 import { Hono } from "hono";
 import { handleAdmin } from "./admin/admin";
 import { apiApp } from "./api/app";
-import {
-  FILE_HOST,
-  FILE_ORIGIN,
-  notFound,
-  serveFile,
-  serveMarkdown,
-} from "./host/files";
+import { FILE_HOST, notFound, serveFile, serveMarkdown } from "./host/files";
 import { isMarkdown } from "./host/markdown";
 import { isText } from "./host/mime";
 import { serveViewer } from "./host/viewer";
@@ -111,18 +105,8 @@ app.route("/api", apiApp);
 
 app.all("/admin", (c) => handleAdmin(c.req.raw, c.env));
 
-// the old apex /f/ path 301s to the file origin; slug lookup and the portfolio
-// fallback close out the read side
 app.all("*", async (c) => {
-  const url = new URL(c.req.url);
-  const { pathname } = url;
-  // keep the path encoded and let the file host validate it
-  if (pathname.startsWith("/f/")) {
-    return Response.redirect(
-      `${FILE_ORIGIN}/${pathname.slice(3)}${url.search}`,
-      301,
-    );
-  }
+  const { pathname } = new URL(c.req.url);
   const slug = pathname.replace(/^\/+|\/+$/g, "");
   // the raw path is ascii, so its length is its byte count
   if (slug && !slug.includes("/") && slug.length <= MAX_SLUG_BYTES) {
